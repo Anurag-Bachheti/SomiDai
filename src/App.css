@@ -1,0 +1,28 @@
+html {
+  scroll-behavior: smooth;
+}
+
+.about-section {
+  padding: 40px 20px;
+}
+
+.about-text {
+  max-width: 800px;
+  margin: 0 auto;        /* center the whole section */
+  text-align: center;    /* center all text */
+}
+
+.about-text h1,
+.about-text h2,
+.about-text p {
+  text-align: center;
+}
+
+/* Owner Image Styling */
+.owner-photo {
+  width: 220px;
+  height: auto;
+  border-radius: 12px;
+  margin: 20px auto;
+  display: block;
+}

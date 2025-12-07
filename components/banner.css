@@ -1,0 +1,106 @@
+:root {
+  --banner-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --banner-transition: 200ms ease;
+}
+
+/* Container (background managed by hidden img + overlay) */
+.big-banner {
+  position: relative;
+  width: 100%;
+  min-height: 60vh;     /* FIX FOR BLANK SPACE */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+}
+
+/* Actual image: cover - keeps aspect and is a layout fallback */
+.big-banner__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  user-select: none;
+  pointer-events: none;
+  transform-origin: center;
+  transition: transform var(--banner-transition);
+}
+
+/* Slight zoom on hover for polish (desktop) */
+@media (hover: hover) and (min-width: 640px) {
+  .big-banner:hover .big-banner__img {
+    transform: scale(1.03);
+  }
+}
+
+/* Overlay to improve text contrast */
+.big-banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--overlay-color), rgba(0,0,0,0.25));
+  z-index: 1;
+}
+
+/* Content */
+.big-banner__content {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  padding: 2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Headline */
+.big-banner__title {
+  margin: 0;
+  font-size: clamp(1.6rem, 4.5vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+  text-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+/* Subtitle */
+.big-banner__subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 2.3vw, 1.125rem);
+  opacity: 0.95;
+}
+
+/* CTA */
+.big-banner__cta {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.7rem 1.05rem;
+  background: rgba(255, 255, 255, 0.95);
+  color: #111;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform var(--banner-transition), box-shadow var(--banner-transition);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+.big-banner__cta:focus,
+.big-banner__cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+/* Small screens: tighten spacing */
+@media (max-width: 480px) {
+  .big-banner__content {
+    padding: 1.25rem;
+  }
+
+  .big-banner__title {
+    font-size: clamp(1.4rem, 6vw, 2rem);
+  }
+}
